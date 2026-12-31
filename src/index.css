@@ -157,6 +157,43 @@ body {
   }
 }
 
+/* Custom thin scrollbar & rounded thumb */
+/* Scope standard properties to Firefox so Chromium renders ::-webkit-scrollbar gradient */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(22, 58, 109, 0.45) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(22, 58, 109, 0.45), rgba(77, 168, 255, 0.65));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #163A6D, #4DA8FF);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #163A6D;
+}
+
 /* Below-the-fold rendering optimization (cuts initial style/layout work) */
 .cv-section {
   content-visibility: auto;

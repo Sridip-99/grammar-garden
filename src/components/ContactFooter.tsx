@@ -213,7 +213,21 @@ export function ContactFooter({ lang, t }: ContactFooterProps) {
             <div className="grid grid-cols-1 gap-8 pb-8 md:grid-cols-12 md:gap-6">
               {/* Brand Column */}
               <div className="md:col-span-5">
-                <a href="#top" className="inline-flex items-center gap-3">
+                <a
+                  href="#top"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (window.location.hash) {
+                      window.history.replaceState(
+                        null,
+                        '',
+                        window.location.pathname + window.location.search
+                      );
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center gap-3"
+                >
                   <img
                     src="/assets/grammar-garden-logo.webp"
                     alt={t.brandName}

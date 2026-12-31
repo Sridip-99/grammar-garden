@@ -127,6 +127,16 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
     setLangOpen(false);
   };
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    setLangOpen(false);
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleSelectLang = (code: Language) => {
     onChangeLang(code);
     setLangOpen(false);
@@ -142,7 +152,7 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
           {/* Brand lockup */}
           <a
             href="#top"
-            onClick={handleLinkClick}
+            onClick={handleLogoClick}
             className="flex min-w-0 shrink items-center gap-2 rounded-full pr-1 transition-opacity hover:opacity-90 sm:shrink-0"
           >
             <img
@@ -325,7 +335,7 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
                 <div className="flex items-center justify-between gap-3 border-b border-black/8 pb-4">
                   <a
                     href="#top"
-                    onClick={handleLinkClick}
+                    onClick={handleLogoClick}
                     className="flex min-w-0 items-center gap-2.5"
                   >
                     <img
