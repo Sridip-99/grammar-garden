@@ -49,8 +49,24 @@ export function App() {
     html.classList.add(`font-${lang}`);
     ensureScriptFont(lang);
     document.title = t.meta.title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', t.meta.description);
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+    const localeMap: Record<Language, string> = {
+      en: 'en_IN',
+      bn: 'bn_IN',
+      hi: 'hi_IN',
+    };
+
+    setMeta('meta[name="description"]', t.meta.description);
+    setMeta('meta[property="og:title"]', t.meta.title);
+    setMeta('meta[property="og:description"]', t.meta.description);
+    setMeta('meta[property="og:locale"]', localeMap[lang]);
+    setMeta('meta[name="twitter:title"]', t.meta.title);
+    setMeta('meta[name="twitter:description"]', t.meta.description);
+
     window.localStorage.setItem(STORAGE_KEY, lang);
   }, [lang, t.meta.title, t.meta.description]);
 
