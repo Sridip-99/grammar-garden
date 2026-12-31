@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://grammar-garden-sri.vercel.app/sitemap.xml
