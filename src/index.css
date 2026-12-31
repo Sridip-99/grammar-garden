@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF8F2;
+  --brand-ink: #163A6D;
+  --brand-ink-deep: #0F2B52;
+  --punch-sun: #FFD426;
+  --punch-pink: #FF5C8D;
+  --punch-mint: #00C49A;
+  --punch-sky: #4DA8FF;
+  --text-primary: #1E242B;
+  --text-muted: #525C68;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-brand: var(--brand-ink);
+  --color-brand-deep: var(--brand-ink-deep);
+  --color-sun: var(--punch-sun);
+  --color-pink: var(--punch-pink);
+  --color-mint: var(--punch-mint);
+  --color-sky: var(--punch-sky);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  min-height: 100svh;
+  /* Subtle warm paper dot pattern so surface feels crisp and tactile */
+  background-image: radial-gradient(rgba(22, 58, 109, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Trilingual Font Pairing & Balanced Script Metrics */
+.font-en {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+.font-en .font-display {
+  font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.font-bn {
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif;
+  line-height: 1.72;
+}
+.font-bn .font-display {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.font-bn p,
+.font-bn span,
+.font-bn a,
+.font-bn button {
+  line-height: 1.65;
+}
+
+.font-hi {
+  font-family: 'Hind', 'Noto Sans Devanagari', system-ui, sans-serif;
+  line-height: 1.68;
+}
+.font-hi .font-display {
+  font-family: 'Hind', 'Noto Sans Devanagari', system-ui, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.font-hi p,
+.font-hi span,
+.font-hi a,
+.font-hi button {
+  line-height: 1.6;
+}
+
+/* Keep sticky navbar & floating WhatsApp smooth */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean WhatsApp pulsing ring (subtle, non-neon) */
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.48;
+  }
+  75%, 100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.wa-pulse-ring {
+  animation: wa-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wa-pulse-ring {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Focus ring clarity */
+:focus-visible {
+  outline: 2.5px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+
+/* Monumental footer rainbow wordmark (brand rainbow palette) */
+@keyframes rainbow-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.rainbow-wordmark {
+  background-image: linear-gradient(
+    90deg,
+    #FF5C8D 0%,
+    #FFD426 22%,
+    #00C49A 45%,
+    #4DA8FF 68%,
+    #163A6D 86%,
+    #FF5C8D 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow-flow 9s linear infinite;
+  padding-bottom: 0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-wordmark {
+    animation: none;
+  }
+}
+
+/* Below-the-fold rendering optimization (cuts initial style/layout work) */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+/* Safe-area inset helper for mobile bottom action bar */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Custom Grammar Garden Pencil Cursor (desktop/fine pointers only) */
+@media (pointer: fine) {
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(45 16 16)'%3E%3Crect x='12' y='2' width='8' height='5' rx='2' fill='%23FF5C8D' stroke='%23163A6D' stroke-width='2'/%3E%3Crect x='12' y='7' width='8' height='3.5' fill='%23E2E8F0' stroke='%23163A6D' stroke-width='1.8'/%3E%3Crect x='12' y='10.5' width='8' height='12.5' fill='%23FFD426' stroke='%23163A6D' stroke-width='2'/%3E%3Cline x1='16' y1='10.5' x2='16' y2='23' stroke='%23163A6D' stroke-width='1.2' stroke-opacity='0.35'/%3E%3Cpolygon points='12,23 20,23 16,30' fill='%23F4C99E' stroke='%23163A6D' stroke-width='2' stroke-linejoin='round'/%3E%3Cpolygon points='14.4,27 17.6,27 16,30' fill='%23163A6D'/%3E%3C/g%3E%3C/svg%3E") 5 27, crosshair;
+  }
+
+  a,
+  button,
+  [role="button"],
+  [role="option"] {
+    cursor: pointer;
+  }
+
+  body.is-pencil-drawing {
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(38 16 16)'%3E%3Crect x='12' y='2' width='8' height='5' rx='2' fill='%23FF5C8D' stroke='%23163A6D' stroke-width='2'/%3E%3Crect x='12' y='7' width='8' height='3.5' fill='%23E2E8F0' stroke='%23163A6D' stroke-width='1.8'/%3E%3Crect x='12' y='10.5' width='8' height='12.5' fill='%23FFD426' stroke='%23163A6D' stroke-width='2'/%3E%3Cline x1='16' y1='10.5' x2='16' y2='23' stroke='%23163A6D' stroke-width='1.2' stroke-opacity='0.35'/%3E%3Cpolygon points='12,23 20,23 16,30' fill='%23F4C99E' stroke='%23163A6D' stroke-width='2' stroke-linejoin='round'/%3E%3Cpolygon points='14.4,27 17.6,27 16,30' fill='%23163A6D'/%3E%3C/g%3E%3C/svg%3E") 6 27, crosshair;
+  }
+}

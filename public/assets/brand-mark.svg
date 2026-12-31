@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="18" fill="#163A6D"/>
+  <!-- Sprouting garden leaf -->
+  <path d="M32 30V21" stroke="#00C49A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 23C32 16 25.5 13 20 14C20.5 20 25 24 32 23Z" fill="#00C49A" stroke="#FAF8F2" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M32 21C32 14.5 38.5 12 44 13C43.5 18.8 39 22.2 32 21Z" fill="#FFD426" stroke="#FAF8F2" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Open rounded book -->
+  <path d="M13 31.5C13 29.8 14.4 28.5 16.1 28.7C21.5 29.2 27.6 31.2 32 34.4C36.4 31.2 42.5 29.2 47.9 28.7C49.6 28.5 51 29.8 51 31.5V46.6C51 48 49.9 49.1 48.5 49.2C42.6 49.6 36.8 51.3 32 54C27.2 51.3 21.4 49.6 15.5 49.2C14.1 49.1 13 48 13 46.6V31.5Z" fill="#FAF8F2"/>
+  <path d="M32 34.4V54" stroke="#163A6D" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Subtle page accent lines -->
+  <path d="M19 36.5C22.2 36.9 25.2 37.9 27.5 39.2" stroke="#FF5C8D" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M19 42.2C22 42.5 24.8 43.3 27 44.4" stroke="#4DA8FF" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M45 36.5C41.8 36.9 38.8 37.9 36.5 39.2" stroke="#4DA8FF" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M45 42.2C42 42.5 39.2 43.3 37 44.4" stroke="#00C49A" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
